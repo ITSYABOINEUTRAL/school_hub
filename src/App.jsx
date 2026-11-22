@@ -1,9 +1,6 @@
-
 import { useState } from "react";
-import SideBar from "./components/layout/SideBar";
-import TopBar from "./components/layout/TopBar";
-import MainContent from "./components/MainContent";
 import LoginScreen from "./components/LoginScreen";
+import Dashboard from "./components/Dashboard";
 
 const App = () => {
   const [auth, setAuth] = useState(() => {
@@ -12,6 +9,7 @@ const App = () => {
     return savedAuth ? JSON.parse(savedAuth) : null;
   });
 
+  // Called with { token, user } after login or OTP verification.
   function handleLogin(data) {
     const authData = {
       token: data.token,
@@ -32,20 +30,7 @@ const App = () => {
     return <LoginScreen onLogin={handleLogin} />;
   }
 
-  return (
-    <div className="min-h-screen flex bg-slate-100">
-      <SideBar />
-
-      <div className="flex-1 flex flex-col">
-        <TopBar
-          user={auth.user}
-          onLogout={handleLogout}
-        />
-
-        <MainContent />
-      </div>
-    </div>
-  );
+  return <Dashboard user={auth.user} onLogout={handleLogout} />;
 };
 
 export default App;
