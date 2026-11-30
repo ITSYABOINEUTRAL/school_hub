@@ -1,4 +1,4 @@
-export const API_URL = "http://localhost:3000/api/v1";
+export const API_URL = "http://127.0.0.1:3000/api/v3";
 
 // Check whether an email already exists
 export async function findUserByEmail(email) {
